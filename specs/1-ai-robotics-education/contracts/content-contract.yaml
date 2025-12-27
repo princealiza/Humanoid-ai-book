@@ -1,0 +1,151 @@
+# Content Contract: AI & Robotics Educational Book
+
+## Purpose
+
+This contract defines the content structure and requirements for the AI & Robotics educational book for decision-makers.
+
+## Content Structure
+
+### Book Metadata Contract
+
+```yaml
+book:
+  title: "AI & Robotics in Education: A Strategic Guide for Decision-Makers"
+  author: "Educational Technology Research Team"
+  wordCount:
+    min: 3000
+    max: 5000
+  targetAudience:
+    - "Education Administrators"
+    - "Policymakers"
+    - "Institutional Leaders"
+  citationStyle: "APA 7th Edition"
+  format: "Markdown for Docusaurus"
+```
+
+### Chapter Contract
+
+```yaml
+chapter:
+  requiredFields:
+    - title
+    - content
+    - citations
+    - keyPoints
+  title:
+    type: string
+    maxLength: 100
+  content:
+    type: string
+    minLength: 500
+    maxLength: 1000
+  citations:
+    type: array
+    minItems: 2
+    items:
+      $ref: "#/components/citation"
+  keyPoints:
+    type: array
+    minItems: 3
+    maxItems: 5
+    items:
+      type: string
+```
+
+### Citation Contract
+
+```yaml
+citation:
+  requiredFields:
+    - id
+    - authors
+    - title
+    - journal
+    - year
+    - summary
+    - evidenceType
+  id:
+    type: string
+    pattern: "^[A-Za-z0-9-_]+$"
+  authors:
+    type: array
+    minItems: 1
+    items:
+      type: string
+  title:
+    type: string
+  journal:
+    type: string
+  year:
+    type: integer
+    minimum: 2015
+    maximum: 2025
+  doi:
+    type: string
+    nullable: true
+  url:
+    type: string
+    format: uri
+    nullable: true
+  summary:
+    type: string
+    maxLength: 500
+  evidenceType:
+    type: string
+    enum: ["quantitative", "qualitative", "case study"]
+```
+
+### AI Application Profile Contract
+
+```yaml
+aiApplication:
+  requiredFields:
+    - name
+    - description
+    - useCases
+    - workloadReduction
+    - outcomeImprovement
+    - evidence
+  name:
+    type: string
+  description:
+    type: string
+  useCases:
+    type: array
+    minItems: 1
+    items:
+      type: string
+  workloadReduction:
+    type: string
+  outcomeImprovement:
+    type: string
+  roiFactors:
+    type: array
+    items:
+      type: string
+  evidence:
+    type: array
+    minItems: 2
+    items:
+      $ref: "#/components/citation"
+  implementationComplexity:
+    type: string
+    enum: ["low", "medium", "high"]
+```
+
+## Validation Rules
+
+1. All content must be evidence-based with citations to peer-reviewed sources
+2. All sources must be published within the last 10 years (2015-2025)
+3. All citations must follow APA (7th edition) format
+4. Content must be accessible to non-technical decision-makers
+5. All claims must be quantifiable and measurable where possible
+6. ROI analysis must include specific metrics and timeframes
+
+## Success Metrics
+
+- Number of peer-reviewed citations: minimum 8
+- Word count: between 3,000-5,000 words
+- Number of AI applications covered: minimum 3
+- Target audience comprehension: content accessible to non-technical readers
+- Evidence quality: all claims backed by research
